@@ -1,5 +1,3 @@
-import 'package:intl/intl.dart';
-
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
 import '../models/live_session.dart';
@@ -8,7 +6,7 @@ import '../state/fit_state.dart';
 
 const _planDays = 14;
 
-String _dayKey(DateTime d) => DateFormat('yyyy-MM-dd', 'en').format(d);
+String _dayKey(DateTime d) => d.toIso8601String().substring(0, 10);
 
 Map<String, dynamic> _exercise(String id, String name, String primary) {
   final mode = fit.modeOf(id);

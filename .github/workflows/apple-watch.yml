@@ -35,6 +35,8 @@ jobs:
   watch:
     name: Watch app
     runs-on: macos-26-intel
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -81,3 +83,14 @@ jobs:
           name: watch-screenshots
           path: shots
           if-no-files-found: ignore
+
+      - name: Keep the screenshots on their own branch
+        run: |
+          [ -n "$(ls shots 2>/dev/null)" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan watch-shots
+          git reset -q
+          git add -f shots
+          git commit -qm "Apple Watch simulator screenshots"
+          git push -f origin watch-shots
