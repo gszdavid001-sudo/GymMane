@@ -416,3 +416,7 @@ detailManageLabel
 detailDeleteLabel
 detailDeleteLabelBody
 detailCustomName
+appleWatchRow
+appleWatchBody
+appleWatchMissing
+appleWatchReady

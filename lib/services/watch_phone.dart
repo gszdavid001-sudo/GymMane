@@ -37,7 +37,11 @@ class WatchPhone {
 
   static Future<void> _merge(LinkMessage m) async {
     final sessions = m['sessions'];
-    if (m['role'] != 'watch' || sessions is! List || sessions.isEmpty || fit.isSessionActive) return;
+    if (m['role'] == 'watch' && sessions is List) await fileSessions(sessions);
+  }
+
+  static Future<void> fileSessions(List<dynamic> sessions) async {
+    if (sessions.isEmpty || fit.isSessionActive) return;
     final known = {for (final s in fit.sessions) s.date.toIso8601String()};
     if (sessions.every((s) => known.contains(sessionKey(s)))) return;
     final bytes = utf8.encode(jsonEncode({'sessions': sessions}));

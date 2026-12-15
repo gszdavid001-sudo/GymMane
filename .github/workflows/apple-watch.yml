@@ -1,0 +1,83 @@
+name: Apple Watch
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/GymManeWatch/**'
+      - 'ios/GymManeWatchTests/**'
+      - 'lib/services/apple_watch*'
+      - 'test/apple_watch_test.dart'
+      - 'test/fixtures/apple_watch_session.json'
+      - '.github/workflows/apple-watch.yml'
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: '3.41.9'
+
+jobs:
+  phone:
+    name: Phone side
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+
+  watch:
+    name: Watch app
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the workout logic
+        run: |
+          swiftc ios/GymManeWatch/WatchModels.swift ios/GymManeWatchTests/main.swift -o /tmp/watch-tests
+          /tmp/watch-tests test/fixtures/apple_watch_session.json
+
+      - name: Build for the watch
+        run: |
+          printf 'FLUTTER_BUILD_NAME=1.0.0\nFLUTTER_BUILD_NUMBER=1\n' > ios/Flutter/Generated.xcconfig
+          cd ios
+          xcodebuild -project Runner.xcodeproj -target GymManeWatch -configuration Release -sdk watchos \
+            CODE_SIGNING_ALLOWED=NO SYMROOT=/tmp/watch build -quiet
+          xcodebuild -project Runner.xcodeproj -target GymManeWatch -configuration Debug -sdk watchsimulator \
+            CODE_SIGNING_ALLOWED=NO SYMROOT=/tmp/watch build -quiet
+          ls /tmp/watch/*
+
+      - name: Screenshots
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          xcrun simctl list runtimes
+          xcrun simctl list devices available | grep -i watch
+          mkdir -p shots
+          shoot() {
+            id=$(xcrun simctl list devices available | grep -m1 -E "$1" | grep -oE '[0-9A-F-]{36}')
+            [ -n "$id" ] || return 0
+            xcrun simctl bootstatus "$id" -b
+            xcrun simctl install "$id" /tmp/watch/Debug-watchsimulator/GymManeWatch.app
+            for s in home set rest done; do
+              xcrun simctl terminate "$id" com.gymmane.app.watchkitapp 2>/dev/null || true
+              xcrun simctl launch "$id" com.gymmane.app.watchkitapp -demo $s
+              sleep 12
+              xcrun simctl io "$id" screenshot "shots/$2-$s.png"
+            done
+            xcrun simctl shutdown "$id"
+          }
+          shoot '(40|41|42) ?mm' small
+          shoot '(45|46|49) ?mm' large
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-screenshots
+          path: shots
+          if-no-files-found: ignore

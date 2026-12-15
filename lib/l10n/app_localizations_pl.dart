@@ -8874,6 +8874,20 @@ class AppLocalizationsPl extends AppLocalizations {
       'Beta: jeszcze nie sprawdzone na każdym zegarku. Jeśli nie działa, napisz na GitHubie.';
 
   @override
+  String get appleWatchRow => 'Apple Watch';
+
+  @override
+  String get appleWatchBody =>
+      'Your routines go to the watch on their own, and what you train there comes back to the phone.';
+
+  @override
+  String get appleWatchMissing =>
+      'GymMane is not on your Apple Watch yet. Tap to see the install guide.';
+
+  @override
+  String get appleWatchReady => 'GymMane is on your Apple Watch.';
+
+  @override
   String get mineralsTracker => 'Iron and potassium';
 
   @override

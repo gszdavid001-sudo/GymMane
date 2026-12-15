@@ -8528,6 +8528,20 @@ class AppLocalizationsVi extends AppLocalizations {
   String get watchTip => 'Beta: chưa thử trên mọi đồng hồ. Nếu lỗi, hãy báo trên GitHub.';
 
   @override
+  String get appleWatchRow => 'Apple Watch';
+
+  @override
+  String get appleWatchBody =>
+      'Your routines go to the watch on their own, and what you train there comes back to the phone.';
+
+  @override
+  String get appleWatchMissing =>
+      'GymMane is not on your Apple Watch yet. Tap to see the install guide.';
+
+  @override
+  String get appleWatchReady => 'GymMane is on your Apple Watch.';
+
+  @override
   String get mineralsTracker => 'Sắt và kali';
 
   @override

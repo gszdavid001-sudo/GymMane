@@ -15218,6 +15218,30 @@ abstract class AppLocalizations {
   /// **'Beta: not tested on every watch yet. If it fails, tell us on GitHub.'**
   String get watchTip;
 
+  /// No description provided for @appleWatchRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Watch'**
+  String get appleWatchRow;
+
+  /// No description provided for @appleWatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your routines go to the watch on their own, and what you train there comes back to the phone.'**
+  String get appleWatchBody;
+
+  /// No description provided for @appleWatchMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'GymMane is not on your Apple Watch yet. Tap to see the install guide.'**
+  String get appleWatchMissing;
+
+  /// No description provided for @appleWatchReady.
+  ///
+  /// In en, this message translates to:
+  /// **'GymMane is on your Apple Watch.'**
+  String get appleWatchReady;
+
   /// No description provided for @mineralsTracker.
   ///
   /// In en, this message translates to:

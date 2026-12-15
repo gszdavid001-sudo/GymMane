@@ -217,6 +217,28 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
         on: on);
   }
 
+  /// The session [startRoutine] would open, without starting it.
+  WorkoutSession previewRoutine(Routine r) {
+    final s = WorkoutSession()..routineId = r.id;
+    final seen = <String, int>{};
+    for (final (:slot, :ex) in routineSlots(r)) {
+      final nth = seen[ex.id] ?? 0;
+      seen[ex.id] = nth + 1;
+      s.exercises.add(SessionExercise(
+        ex.id,
+        ex.name,
+        ex.primary,
+        _openingSets(ex.id,
+            count: routineSets(r, slot), planned: hasPlan(r, slot) ? plannedSets(r, slot) : null, nth: nth),
+        linkedNext: chainsToNext(r, slot),
+        jumpNext: jumpsToNext(r, slot),
+        slot: slot,
+      ));
+    }
+    if (deloadWeek) _lighten(s);
+    return s;
+  }
+
   ({int n, int of}) blockOf(SessionExercise e) {
     final s = session;
     if (s == null) return (n: 1, of: 1);

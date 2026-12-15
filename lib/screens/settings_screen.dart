@@ -21,6 +21,7 @@ import '../widgets/activity_guide.dart';
 import '../widgets/hevy_paste_sheet.dart';
 import '../services/graphics_mode.dart';
 import '../services/alarm_store.dart';
+import '../services/apple_watch.dart';
 import '../services/auto_backup.dart';
 import '../services/backup_zip.dart';
 import '../services/fit_file.dart';
@@ -47,6 +48,7 @@ import '../widgets/app_icon_sheet.dart';
 import '../widgets/nfc_sheet.dart';
 import '../widgets/quick_tiles_sheet.dart';
 import '../widgets/watch_sheet.dart';
+import '../widgets/apple_watch_sheet.dart';
 import '../widgets/auto_backup_sheet.dart';
 import '../widgets/body_rulers.dart';
 import '../widgets/dialogs.dart';
@@ -997,10 +999,11 @@ class SettingsScreen extends StatelessWidget {
               if (AutoBackup.instance.supported)
                 (PhosphorIconsRegular.clockCounterClockwise, t.autoBackup, () => showAutoBackupSheet(context)),
               if (WatchLink.instance.available) (PhosphorIconsRegular.watch, t.watchRow, () => showWatchSheet(context)),
+              if (AppleWatch.instance.paired) (PhosphorIconsRegular.watch, t.appleWatchRow, () => showAppleWatchSheet(context)),
               (PhosphorIconsRegular.export, t.stravaRow, () => showStravaSheet(context)),
               (PhosphorIconsRegular.barbell, t.clearWorkouts, () => _clearWorkouts(context)),
               (PhosphorIconsRegular.trash, t.resetData, () => _resetAll(context)),
-          ], danger: (AutoBackup.instance.supported ? 6 : 5) + (fit.routesOn ? 1 : 0) + (WatchLink.instance.available ? 1 : 0)),
+          ], danger: (AutoBackup.instance.supported ? 6 : 5) + (fit.routesOn ? 1 : 0) + (WatchLink.instance.available ? 1 : 0) + (AppleWatch.instance.paired ? 1 : 0)),
         ];
       default:
         return [

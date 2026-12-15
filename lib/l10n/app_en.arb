@@ -3004,6 +3004,10 @@
   "watchLastWith": "Synced with {name} {when}.",
   "@watchLastWith": {"placeholders": {"name": {"type": "String"}, "when": {"type": "String"}}},
   "watchTip": "Beta: not tested on every watch yet. If it fails, tell us on GitHub.",
+  "appleWatchRow": "Apple Watch",
+  "appleWatchBody": "Your routines go to the watch on their own, and what you train there comes back to the phone.",
+  "appleWatchMissing": "GymMane is not on your Apple Watch yet. Tap to see the install guide.",
+  "appleWatchReady": "GymMane is on your Apple Watch.",
 
   "mineralsTracker": "Iron and potassium",
   "ironLabel": "Iron",
