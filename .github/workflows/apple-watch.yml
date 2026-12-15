@@ -33,8 +33,12 @@ jobs:
       - run: flutter test
 
   watch:
-    name: Watch app
-    runs-on: macos-26-intel
+    name: Watch app (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26-intel, xcode-27]
+    runs-on: ${{ matrix.os }}
     permissions:
       contents: write
     steps:
@@ -75,12 +79,12 @@ jobs:
             done
             xcrun simctl shutdown "$id"
           }
-          shoot '(40|41|42) ?mm' small
-          shoot '(45|46|49) ?mm' large
+          shoot 'SE 3 \(40mm' se40
+          shoot 'SE 3 \(44mm' se44
 
       - uses: actions/upload-artifact@v4
         with:
-          name: watch-screenshots
+          name: watch-screenshots-${{ matrix.os }}
           path: shots
           if-no-files-found: ignore
 
@@ -89,8 +93,8 @@ jobs:
           [ -n "$(ls shots 2>/dev/null)" ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan watch-shots
+          git checkout --orphan watch-shots-${{ matrix.os }}
           git reset -q
           git add -f shots
           git commit -qm "Apple Watch simulator screenshots"
-          git push -f origin watch-shots
+          git push -f origin watch-shots-${{ matrix.os }}
