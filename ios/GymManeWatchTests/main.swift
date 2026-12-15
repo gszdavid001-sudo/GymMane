@@ -1,5 +1,5 @@
 // Run with:
-//   swiftc ios/GymManeWatch/WatchModels.swift ios/GymManeWatchTests/main.swift -o /tmp/t && /tmp/t test/fixtures/apple_watch_session.json
+//   swiftc ios/GymManeWatch/WatchModels.swift ios/GymManeWatchTests/main.swift -o /tmp/t && /tmp/t test/apple_watch_session.json
 import Foundation
 
 var failed = 0

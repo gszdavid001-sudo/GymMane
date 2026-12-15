@@ -8,7 +8,7 @@ on:
       - 'ios/GymManeWatchTests/**'
       - 'lib/services/apple_watch*'
       - 'test/apple_watch_test.dart'
-      - 'test/fixtures/apple_watch_session.json'
+      - 'test/apple_watch_session.json'
       - '.github/workflows/apple-watch.yml'
 
 permissions:
@@ -41,7 +41,7 @@ jobs:
       - name: Test the workout logic
         run: |
           swiftc ios/GymManeWatch/WatchModels.swift ios/GymManeWatchTests/main.swift -o /tmp/watch-tests
-          /tmp/watch-tests test/fixtures/apple_watch_session.json
+          /tmp/watch-tests test/apple_watch_session.json
 
       - name: Build for the watch
         run: |

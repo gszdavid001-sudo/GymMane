@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('gymmane/apple_watch');
-  final session = File('test/fixtures/apple_watch_session.json').readAsStringSync();
+  final session = File('test/apple_watch_session.json').readAsStringSync();
   late String bench;
 
   setUp(() async {
@@ -33,7 +33,7 @@ void main() {
   test('the plan opens each routine with the sets the phone would use', () {
     final r = Routine('r1', 'Push', [bench], sets: {bench: 4}, rest: {bench: 150});
     fit.routines.addAll([r, Routine('old', 'Old', [bench], archived: true)]);
-    fit.weeklyPlan[fit.todayDate().weekday] = 'r1';
+    fit.weeklyPlan[todayDate().weekday] = 'r1';
     fit.sessions.add(LoggedSession(DateTime.now().subtract(const Duration(days: 7)), 1800, [
       LoggedExercise(bench, 'x', 'chest', [LoggedSet(8, 80), LoggedSet(8, 80)]),
     ]));

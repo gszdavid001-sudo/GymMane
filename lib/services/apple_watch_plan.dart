@@ -60,7 +60,7 @@ Map<String, dynamic>? _routine(Routine r) {
 /// the sets the phone would open it with, the days they fall on and the names
 /// of the exercises. Read by WatchPlan in ios/GymManeWatch/WatchModels.swift.
 Map<String, dynamic> appleWatchPlan({Iterable<String> got = const []}) {
-  final today = fit.todayDate();
+  final today = todayDate();
   final routines = [
     for (final r in fit.routines)
       if (!r.archived) ?_routine(r),
