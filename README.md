@@ -164,6 +164,7 @@ which APK? Take `arm64-v8a`.
 | Web, self-hosted | Supported, see [SELFHOST.md](SELFHOST.md) |
 | Wear OS 3+ | Beta, see [WEAR.md](WEAR.md) |
 | iOS 15+ | In progress |
+| watchOS 10+ | Beta, only in this fork, see [APPLE_WATCH.md](APPLE_WATCH.md) |
 
 ### Self-hosted
 

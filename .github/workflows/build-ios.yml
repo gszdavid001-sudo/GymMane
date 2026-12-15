@@ -45,10 +45,23 @@ jobs:
       # for sideloading (AltStore, Sideloadly, TrollStore…) or for re-signing
       # with your own Apple account.
       - name: Build (no codesign)
-        timeout-minutes: 30
+        # Verbose on purpose: without it Flutter can wait forever on this
+        # project once it has a watch app.
+        timeout-minutes: 45
+        run: flutter build ios --release --no-codesign -v
+
+      - name: Check the watch app is inside
         run: |
-          (while sleep 150; do echo "=== running"; ps -Ao etime,pcpu,command | grep -vE "ps -Ao|grep" | grep -E "xcodebuild|swift-frontend|clang|ibtool|actool|SWBBuild|flutter_tools|xcode_backend" | cut -c1-260 | sort -k2 -rn | head -12; done) &
-          flutter build ios --release --no-codesign -v
+          app=build/ios/iphoneos/Runner.app
+          watch="$app/Watch/GymManeWatch.app"
+          phone=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
+          test "$(plutil -extract WKCompanionAppBundleIdentifier raw "$watch/Info.plist")" = "$phone"
+          test "$(plutil -extract CFBundleShortVersionString raw "$watch/Info.plist")" = "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")"
+          test "$(plutil -extract CFBundleVersion raw "$watch/Info.plist")" = "$(plutil -extract CFBundleVersion raw "$app/Info.plist")"
+          plutil -extract CFBundleIdentifier raw "$watch/Info.plist"
+          lipo -archs "$watch/GymManeWatch"
+          ls "$app/PlugIns"
+          du -sh "$app" "$watch"
 
       - name: Package IPA
         run: |
