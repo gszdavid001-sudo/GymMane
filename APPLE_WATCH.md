@@ -29,7 +29,10 @@ iPhone app's language.
 ## Install
 
 The watch app is inside the iPhone app's IPA, so there is only one file:
-**GymMane-unsigned.ipa** from this fork's [releases](../../releases).
+**GymMane-unsigned.ipa**. Sign in to GitHub, open the newest green run of
+[Build iOS](../../actions/workflows/build-ios.yml), download **gymmane-ios-unsigned** under Artifacts
+and unzip it. GitHub removes artifacts after a while; if it's gone, run the workflow again in your own
+fork.
 
 **With a Mac:** the most reliable way. Open `ios/Runner.xcworkspace` in Xcode after
 `flutter build ios --config-only`, choose your team for the `Runner`, `GymManeWidgets` and
