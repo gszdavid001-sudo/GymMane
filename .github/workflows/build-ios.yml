@@ -39,7 +39,7 @@ jobs:
         run: flutter config --enable-swift-package-manager
 
       - name: Install dependencies
-        run: flutter pub get
+        run: flutter pub get && find "$PUB_CACHE" -name Package.swift -exec sed -i '' -E 's/\.iOS\("(9|10|11|12)\.0"\)/.iOS("13.0")/' {} +
 
       # No signing certificate lives in this repo: the IPA is unsigned and meant
       # for sideloading (AltStore, Sideloadly, TrollStore…) or for re-signing
