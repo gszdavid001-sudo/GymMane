@@ -67,7 +67,7 @@ jobs:
             [ -n "$id" ] || return 0
             xcrun simctl bootstatus "$id" -b
             xcrun simctl install "$id" /tmp/watch/Debug-watchsimulator/GymManeWatch.app
-            for s in home set rest done; do
+            for s in home set rest done hold list; do
               xcrun simctl terminate "$id" com.gymmane.app.watchkitapp 2>/dev/null || true
               xcrun simctl launch "$id" com.gymmane.app.watchkitapp -demo $s
               sleep 12

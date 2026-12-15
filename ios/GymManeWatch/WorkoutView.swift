@@ -17,13 +17,22 @@ struct WorkoutView: View {
           }
         }
       }
+      .padding(.horizontal, 8)
+      .padding(.bottom, 10)
+      .ignoresSafeArea(edges: .bottom)
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
-          Button { showList = true } label: { Image(systemName: "list.bullet") }
-            .accessibilityLabel("Exercises")
+          Button { showList = true } label: {
+            Image(systemName: "list.bullet").foregroundStyle(.white)
+          }
+          .tint(Look.dim)
+          .accessibilityLabel("Exercises")
         }
       }
       .sheet(isPresented: $showList) { WorkoutListView() }
+      #if DEBUG
+        .onAppear { showList = Demo.showList }
+      #endif
     }
   }
 }

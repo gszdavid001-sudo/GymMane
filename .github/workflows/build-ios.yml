@@ -45,7 +45,10 @@ jobs:
       # for sideloading (AltStore, Sideloadly, TrollStore…) or for re-signing
       # with your own Apple account.
       - name: Build (no codesign)
-        run: flutter build ios --release --no-codesign
+        timeout-minutes: 30
+        run: |
+          (while sleep 150; do echo "=== running"; ps -Ao etime,pcpu,command | grep -vE "ps -Ao|grep" | grep -E "xcodebuild|swift-frontend|clang|ibtool|actool|SWBBuild|flutter_tools|xcode_backend" | cut -c1-260 | sort -k2 -rn | head -12; done) &
+          flutter build ios --release --no-codesign -v
 
       - name: Package IPA
         run: |

@@ -1,7 +1,7 @@
 #if DEBUG
   import Foundation
 
-  /// Sample data for simulator screenshots: launch with `-demo home|set|rest|list`.
+  /// Sample data for simulator screenshots: launch with `-demo home|set|rest|hold|list|done`.
   enum Demo {
     static let json = """
       {"at":1765800000000,"unit":"kg","cr":0,"got":[],
@@ -18,6 +18,8 @@
        "library":[{"id":"curl","n":"Dumbbell Curl","p":"biceps"},{"id":"dip","n":"Dip","p":"triceps","ro":true}]}
       """
 
+    static var showList = false
+
     @MainActor static func run() -> Bool {
       let args = ProcessInfo.processInfo.arguments
       guard let i = args.firstIndex(of: "-demo"), args.indices.contains(i + 1) else { return false }
@@ -29,6 +31,13 @@
       switch args[i + 1] {
       case "rest": break
       case "set": w?.clearRest()
+      case "list":
+        w?.clearRest()
+        showList = true
+      case "hold":
+        w?.clearRest()
+        w?.current = 2
+        w?.holdStart = Date()
       case "done":
         WorkoutStore.shared.demo(
           plan, workout: nil,
